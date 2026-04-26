@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gestionar Experiencias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a0530 0%, #2d0b5e 50%, #5a189a 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #2d0b5e, #5a189a);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #1a0530, #2d0b5e);
+        }
+        .table th {
+            background: #2d0b5e;
+            color: white;
+        }
+        .btn-volver {
+            background: #ffd700;
+            color: #2d0b5e;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="adminApp">
+    <div class="admin-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-gear"></i> Administrar Experiencias</h2>
+            <a href="index.html" class="btn btn-volver">← Volver a la hoja de vida</a>
+        </div>
+
+        <!-- Formulario para agregar/editar -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ editando ? 'Editar Experiencia' : 'Nueva Experiencia' }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Cargo</label>
+                        <input type="text" class="form-control" v-model="form.cargo" placeholder="Ej: Desarrollador Web">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Fecha Inicio</label>
+                        <input type="text" class="form-control" v-model="form.fecha_inicio" placeholder="Ej: 2022">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Fecha Fin</label>
+                        <input type="text" class="form-control" v-model="form.fecha_fin" placeholder="Actualidad o año">
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" v-model="form.descripcion" rows="2" placeholder="Describe tus funciones..."></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <button class="btn btn-primary" @click="guardarExperiencia">
+                            <i class="bi" :class="editando ? 'bi-pencil' : 'bi-plus-circle'"></i>
+                            {{ editando ? 'Actualizar' : 'Agregar' }}
+                        </button>
+                        <button class="btn btn-secondary ms-2" @click="cancelarEdicion" v-if="editando">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de experiencias -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cargo</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="exp in experiencias" :key="exp.id">
+                        <td>{{ exp.id }}</td>
+                        <td><strong>{{ exp.cargo }}</strong></td>
+                        <td>{{ exp.fecha_inicio }}</td>
+                        <td>{{ exp.fecha_fin || 'Actualidad' }}</td>
+                        <td>{{ exp.descripcion.substring(0, 50) }}...</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-1" @click="editarExperiencia(exp)" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" @click="eliminarExperiencia(exp.id)" title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr v-if="experiencias.length === 0">
+                        <td colspan="6" class="text-center text-muted">No hay experiencias cargadas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

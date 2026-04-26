@@ -19,18 +19,7 @@ Hoja de vida personal desarrollada con **Vue.js**, que incluye un panel administ
 - **Bootstrap 5** - Diseño responsivo
 - **JavaScript** - Lógica de la aplicación
 - **Fetch API** - Comunicación con el backend
-
-## 📁 Estructura del proyecto
-mi-hoja-de-vida-vue/
-│
-├── index.html # Hoja de vida principal
-├── admin.html # Panel administrativo
-├── css/
-│ └── estilos.css # Estilos personalizados
-├── js/
-│ ├── app.js # Lógica principal de Vue
-│ └── admin.js # CRUD de experiencias
-└── foto.jpg # Tu foto de perfil## 👤 Datos personales
+Datos:
 
 - **Nombre:** Kevin Andrés Galindo Flórez
 - **Programa:** Ingeniería de Software
